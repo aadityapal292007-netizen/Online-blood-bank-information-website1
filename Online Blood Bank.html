@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online Blood Bank</title>
+<style>/* Online Blood Bank - shared stylesheet (deep red / white theme) */
+:root { --red:#b71c1c; --red-light:#d32f2f; --bg:#ffffff; --text:#b71c1c; color-scheme:light; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+
+/* Header + navigation (Flexbox) */
+header { background:var(--red); color:#fff; padding:14px 20px; display:flex;
+         justify-content:space-between; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:1.3rem; }
+nav { display:flex; gap:6px; flex-wrap:wrap; }
+nav a { color:#fff; text-decoration:none; padding:6px 12px; border-radius:20px; }
+nav a:hover, nav a.active { background:#fff; color:var(--red); }
+#menu-btn { display:none; background:#fff; color:var(--red); border:none;
+            padding:6px 12px; border-radius:6px; font-size:1.1rem; cursor:pointer; }
+
+main { max-width:1000px; margin:25px auto; padding:0 16px; }
+h2 { color:var(--red); margin-bottom:10px; }
+.hero { background:#fff; border-left:6px solid var(--red); padding:24px; border-radius:8px;
+        box-shadow:0 2px 6px rgba(0,0,0,.1); margin-bottom:25px; }
+
+/* Cards (CSS Grid) */
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin:18px 0; }
+.card { background:#fff; border:1px solid #f3c1c1; border-top:5px solid var(--red); border-radius:8px; padding:18px;
+        box-shadow:0 2px 6px rgba(0,0,0,.1); }
+.card h3 { color:var(--red-light); font-size:1.5rem; }
+.card ul { margin:8px 0 0 18px; }
+.rare { border-top-color:var(--red-light); }
+
+/* Buttons and links */
+.btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none;
+       padding:10px 18px; border-radius:6px; border:none; cursor:pointer; margin:4px 4px 4px 0; }
+.btn:hover { background:var(--red-light); }
+.page-links { margin-top:25px; }
+
+/* Compatibility checker */
+select { padding:8px; font-size:1rem; margin-right:8px; }
+#result { margin-top:12px; font-weight:bold; }
+
+footer { background:var(--red); color:#fff; text-align:center; padding:14px; margin-top:40px; font-size:.9rem; }
+
+@media (max-width:600px) {
+  #menu-btn { display:block; }
+  nav { display:none; width:100%; flex-direction:column; margin-top:10px; }
+  nav.open { display:flex; }
+}
+
+.page[hidden]{display:none}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+</style></head>
+<body>
+<header><h1>🩸 Online Blood Bank</h1><button id="menu-btn">☰</button>
+<nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#a-b-groups">A &amp; B Groups</a>
+      <a href="#ab-o-groups">AB &amp; O Groups</a>
+      <a href="#rare-blood">Rare Blood</a>
+      <a href="#whatsapp">Emergency Groups</a>
+    </nav></header>
+<main>
+<section class="page" id="page-home" hidden>
+    <section class="hero">
+      <h2>Donate Blood, Save Lives</h2>
+      <p>One donation can help save up to three lives. Learn about the eight main blood groups, find out who can donate to whom, and join emergency blood request groups.</p>
+    </section>
+
+    <section>
+      <h2>Blood Compatibility Checker</h2>
+      <select id="group-select">
+        <option value="">-- Select blood group --</option>
+        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+      </select>
+      <button class="btn" id="check-btn">Check</button>
+      <p id="result"></p>
+    </section>
+
+    <section class="page-links">
+      <h2>Explore</h2>
+      <a class="btn" href="#a-b-groups">A &amp; B Blood Groups</a>
+      <a class="btn" href="#ab-o-groups">AB &amp; O Blood Groups</a>
+      <a class="btn" href="#rare-blood">Rare Blood Groups</a>
+      <a class="btn" href="#whatsapp">Emergency WhatsApp Groups</a>
+    </section>
+  </section>
+<section class="page" id="page-a-b-groups" hidden>
+    <h2>Blood Groups A and B</h2>
+    <div class="grid">
+      <div class="card"><h3>A Positive (A+)</h3><ul>
+        <li>Has A antigen and Rh factor</li><li>Can donate to: A+, AB+</li><li>Can receive from: A+, A-, O+, O-</li></ul></div>
+      <div class="card"><h3>A Negative (A-)</h3><ul>
+        <li>Has A antigen, no Rh factor</li><li>Can donate to: A+, A-, AB+, AB-</li><li>Can receive from: A-, O-</li></ul></div>
+      <div class="card"><h3>B Positive (B+)</h3><ul>
+        <li>Has B antigen and Rh factor</li><li>Can donate to: B+, AB+</li><li>Can receive from: B+, B-, O+, O-</li></ul></div>
+      <div class="card"><h3>B Negative (B-)</h3><ul>
+        <li>Has B antigen, no Rh factor</li><li>Can donate to: B+, B-, AB+, AB-</li><li>Can receive from: B-, O-</li></ul></div>
+    </div>
+    <div class="page-links">
+      <a class="btn" href="#home">&larr; Home</a>
+      <a class="btn" href="#ab-o-groups">See AB &amp; O Groups &rarr;</a>
+      <a class="btn" href="#rare-blood">Rare Blood Groups</a>
+    </div>
+  </section>
+<section class="page" id="page-ab-o-groups" hidden>
+    <h2>Blood Groups AB and O</h2>
+    <div class="grid">
+      <div class="card"><h3>AB Positive (AB+)</h3><ul>
+        <li>Has A, B antigens and Rh factor</li><li>Universal recipient (can receive from all groups)</li><li>Can donate to: AB+ only</li></ul></div>
+      <div class="card"><h3>AB Negative (AB-)</h3><ul>
+        <li>Has A, B antigens, no Rh factor</li><li>Can donate to: AB+, AB-</li><li>Can receive from: A-, B-, AB-, O-</li></ul></div>
+      <div class="card"><h3>O Positive (O+)</h3><ul>
+        <li>No A or B antigen, has Rh factor</li><li>Can donate to: O+, A+, B+, AB+</li><li>Can receive from: O+, O-</li></ul></div>
+      <div class="card"><h3>O Negative (O-)</h3><ul>
+        <li>No A, B antigen and no Rh factor</li><li>Universal donor (can donate to all groups)</li><li>Can receive from: O- only</li></ul></div>
+    </div>
+    <div class="page-links">
+      <a class="btn" href="#a-b-groups">&larr; A &amp; B Groups</a>
+      <a class="btn" href="#rare-blood">Rare Blood Groups &rarr;</a>
+      <a class="btn" href="#home">Home</a>
+    </div>
+  </section>
+<section class="page" id="page-rare-blood" hidden>
+    <h2>Rare Blood Groups</h2>
+    <p>A blood group is called rare when very few people in a population have it, which makes matching donors hard to find. Rarity differs from country to country.</p>
+    <div class="grid">
+      <div class="card rare"><h3>AB Negative</h3><ul>
+        <li>One of the least common of the eight main groups</li><li>Needs donors from AB-, A-, B- or O- groups</li></ul></div>
+      <div class="card rare"><h3>Bombay Blood Group (hh)</h3><ul>
+        <li>Lacks the H antigen, so it shows up as O in normal tests</li><li>Can receive blood only from another Bombay donor</li><li>First found in Mumbai in 1952</li></ul></div>
+      <div class="card rare"><h3>Rh-null (“Golden Blood”)</h3><ul>
+        <li>Has no Rh antigens at all</li><li>Fewer than 50 people known worldwide</li><li>Can receive blood only from another Rh-null donor</li></ul></div>
+      <div class="card rare"><h3>Other Negative Groups</h3><ul>
+        <li>B- and A- are also uncommon in many populations</li><li>Regular donors of negative groups are always needed</li></ul></div>
+    </div>
+    <p>If you have a rare blood group, please register with a blood bank and donate regularly.</p>
+    <div class="page-links">
+      <a class="btn" href="#home">&larr; Home</a>
+      <a class="btn" href="#a-b-groups">A &amp; B Groups</a>
+      <a class="btn" href="#ab-o-groups">AB &amp; O Groups</a>
+      <a class="btn" href="#whatsapp">Emergency Groups &rarr;</a>
+    </div>
+  </section>
+<section class="page" id="page-whatsapp" hidden>
+    <h2>Emergency Blood Request WhatsApp Groups</h2>
+    <p>Join these groups to ask for blood in an emergency or to help others. Always confirm the patient and hospital details before travelling.</p>
+    <div class="grid">
+      <div class="card"><h3>Gwalior Blood Donors</h3><p>Emergency requests for Gwalior city.</p>
+        <a class="btn" href="https://chat.whatsapp.com/YOUR_GROUP_LINK_1" target="_blank" rel="noopener">Join on WhatsApp</a></div>
+      <div class="card"><h3>Madhya Pradesh Blood Help</h3><p>State-wide blood requests.</p>
+        <a class="btn" href="https://chat.whatsapp.com/YOUR_GROUP_LINK_2" target="_blank" rel="noopener">Join on WhatsApp</a></div>
+      <div class="card"><h3>Rare Blood Donors Network</h3><p>For rare and negative groups.</p>
+        <a class="btn" href="https://chat.whatsapp.com/YOUR_GROUP_LINK_3" target="_blank" rel="noopener">Join on WhatsApp</a></div>
+    </div>
+    <p><strong>Note:</strong> Replace the YOUR_GROUP_LINK placeholders with real WhatsApp group invite links.</p>
+    <div class="page-links">
+      <a class="btn" href="#rare-blood">&larr; Rare Blood</a>
+      <a class="btn" href="#home">Home</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Online Blood Bank Information Website | Web Technology Lab Project</footer>
+<script>// Online Blood Bank - basic JavaScript
+
+// 1. Mobile menu toggle
+const menuBtn = document.getElementById("menu-btn");
+const nav = document.getElementById("nav");
+if (menuBtn) {
+  menuBtn.addEventListener("click", function () {
+    nav.classList.toggle("open");
+  });
+}
+
+
+// 3. Blood compatibility checker (used on index.html)
+const compatibility = {
+  "A+":  { give: "A+, AB+",                receive: "A+, A-, O+, O-" },
+  "A-":  { give: "A+, A-, AB+, AB-",       receive: "A-, O-" },
+  "B+":  { give: "B+, AB+",                receive: "B+, B-, O+, O-" },
+  "B-":  { give: "B+, B-, AB+, AB-",       receive: "B-, O-" },
+  "AB+": { give: "AB+",                    receive: "All blood groups" },
+  "AB-": { give: "AB+, AB-",               receive: "A-, B-, AB-, O-" },
+  "O+":  { give: "O+, A+, B+, AB+",        receive: "O+, O-" },
+  "O-":  { give: "All blood groups",       receive: "O- only" }
+};
+
+const checkBtn = document.getElementById("check-btn");
+if (checkBtn) {
+  checkBtn.addEventListener("click", function () {
+    const group = document.getElementById("group-select").value;
+    const out = document.getElementById("result");
+    if (!group) { out.textContent = "Please select a blood group."; return; }
+    out.innerHTML = group + " can donate to: " + compatibility[group].give +
+                    "<br>" + group + " can receive from: " + compatibility[group].receive;
+  });
+}
+
+// Hash router: shows one 'page' section at a time (#home, #rare-blood, ...)
+function route() {
+  const name = location.hash.slice(1) || "home";
+  let found = false;
+  document.querySelectorAll(".page").forEach(function (p) {
+    const show = p.id === "page-" + name;
+    p.hidden = !show;
+    if (show) found = true;
+  });
+  if (!found) document.getElementById("page-home").hidden = false;
+  document.querySelectorAll("#nav a").forEach(function (a) {
+    a.classList.toggle("active", a.getAttribute("href") === "#" + name);
+  });
+  if (nav) nav.classList.remove("open");
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body></html>
